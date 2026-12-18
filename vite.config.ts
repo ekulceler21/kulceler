@@ -4,9 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "node:path";
 
 export default defineConfig({
-  // GitHub Pages project site: https://ekulceler21.github.io/kulceler/
-  // Local `npm run dev` stays at http://localhost:5173/
-  base: process.env.GITHUB_PAGES === "true" ? "/kulceler/" : "/",
+  base: "/",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: { "@": path.resolve(__dirname, "src") },
