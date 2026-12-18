@@ -29,7 +29,7 @@ const finishes = (sku: string, base: number): Product["variants"] => [
 ];
 
 export const CATEGORIES = [
-  "Mermer",
+  "Quartz",
   "Traverten",
   "Granit",
   "Oniks",
@@ -43,7 +43,7 @@ export const products: Product[] = [
     name: "Nero Obsidian",
     description:
       "Derin siyah zemin, ince gümüş damar. Tezgâh, duvar kaplama ve özel hacimler için.",
-    category: "Mermer",
+    category: "Quartz",
     images: ["/products/nero-obsidian.svg", "/products/noir-bookmatch.svg"],
     price: 4200,
     sku: "KL-M-001",
@@ -61,13 +61,13 @@ export const products: Product[] = [
     name: "Calacatta Night",
     description:
       "Koyu zemin üzerinde dramatik damar. Ada tezgâhı ve feature duvarlar için.",
-    category: "Mermer",
+    category: "Quartz",
     images: ["/products/calacatta-night.svg", "/products/ivory-line.svg"],
     price: 6800,
     sku: "KL-M-002",
     variants: finishes("KL-M-002", 6800),
     inventory: "in_stock",
-    attributes: { koken: "Seçilmiş levha", kullanim: "İç mekân", bakim: "Mermer bakımı" },
+    attributes: { koken: "Seçilmiş levha", kullanim: "İç mekân", bakim: "Kuvars bakımı" },
     published: true,
     featured: true,
     isDemo: true,
@@ -79,7 +79,7 @@ export const products: Product[] = [
     name: "Silver Vein",
     description:
       "Grafit zemin, keskin gümüş hatlar. Çağdaş mimari yüzeyler için.",
-    category: "Mermer",
+    category: "Quartz",
     images: ["/products/silver-vein.svg", "/products/nero-obsidian.svg"],
     price: 5100,
     sku: "KL-M-003",
@@ -97,13 +97,13 @@ export const products: Product[] = [
     name: "Ivory Line",
     description:
       "Sakin damar, sıcak gri-fildişi geçiş. Geniş zemin ve duvar uygulamaları.",
-    category: "Mermer",
+    category: "Quartz",
     images: ["/products/ivory-line.svg", "/products/calacatta-night.svg"],
     price: 3900,
     sku: "KL-M-004",
     variants: finishes("KL-M-004", 3900),
     inventory: "in_stock",
-    attributes: { koken: "Seçilmiş levha", kullanim: "İç mekân", bakim: "Mermer bakımı" },
+    attributes: { koken: "Seçilmiş levha", kullanim: "İç mekân", bakim: "Kuvars bakımı" },
     published: true,
     isDemo: true,
     relatedIds: ["p-calacatta", "p-trav"],
@@ -114,7 +114,7 @@ export const products: Product[] = [
     name: "Noir Bookmatch",
     description:
       "Ayna kesim levha çifti. Feature duvar ve özel hacimler için rezerve.",
-    category: "Mermer",
+    category: "Quartz",
     images: ["/products/noir-bookmatch.svg", "/products/nero-obsidian.svg"],
     price: 9200,
     sku: "KL-M-005",
