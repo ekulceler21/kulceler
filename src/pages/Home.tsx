@@ -59,26 +59,47 @@ export function Home() {
           </div>
 
           <div className="mt-16 grid gap-8 md:grid-cols-3">
-            <div className="border border-border bg-graphite p-8">
-              <p className="text-xs tracking-[0.2em] text-silver uppercase">01 / İç Yüzey</p>
-              <h3 className="font-display mt-3 text-2xl text-ice">Kuvars</h3>
-              <p className="mt-4 text-sm leading-relaxed text-soft">
-                Damar karakteri, renk ve yüzey etkisi ürünün görünen iç bölümünde öne çıkar.
-              </p>
+            <div className="border border-border bg-graphite overflow-hidden flex flex-col">
+              <div className="aspect-[16/9] w-full bg-slate relative">
+                <img src={asset("/media/card-1.png")} alt="İç Yüzey Kuvars" className="h-full w-full object-cover" />
+              </div>
+              <div className="p-8 flex-1 flex flex-col justify-between">
+                <div>
+                  <p className="text-xs tracking-[0.2em] text-silver uppercase">01 / İç Yüzey</p>
+                  <h3 className="font-display mt-3 text-2xl text-ice">Kuvars</h3>
+                  <p className="mt-4 text-sm leading-relaxed text-soft">
+                    Damar karakteri, renk ve yüzey etkisi ürünün görünen iç bölümünde öne çıkar.
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="border border-border bg-graphite p-8">
-              <p className="text-xs tracking-[0.2em] text-silver uppercase">02 / Dış Yapı</p>
-              <h3 className="font-display mt-3 text-2xl text-ice">Epoksi ve elyaf</h3>
-              <p className="mt-4 text-sm leading-relaxed text-soft">
-                Dış gövde damarsız kompozit yapıdadır.
-              </p>
+            <div className="border border-border bg-graphite overflow-hidden flex flex-col">
+              <div className="aspect-[16/9] w-full bg-slate relative">
+                <img src={asset("/media/card-2.png")} alt="Dış Yapı Epoksi ve elyaf" className="h-full w-full object-cover" />
+              </div>
+              <div className="p-8 flex-1 flex flex-col justify-between">
+                <div>
+                  <p className="text-xs tracking-[0.2em] text-silver uppercase">02 / Dış Yapı</p>
+                  <h3 className="font-display mt-3 text-2xl text-ice">Epoksi ve elyaf</h3>
+                  <p className="mt-4 text-sm leading-relaxed text-soft">
+                    Dış gövde damarsız kompozit yapıdadır.
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="border border-border bg-graphite p-8">
-              <p className="text-xs tracking-[0.2em] text-silver uppercase">03 / İş Birliği</p>
-              <h3 className="font-display mt-3 text-2xl text-ice">Üreticiye yönelik</h3>
-              <p className="mt-4 text-sm leading-relaxed text-soft">
-                Tezgâh üreticileri ve uygulamacılar için malzeme ve proje ihtiyaçlarına göre görüşme olanağı.
-              </p>
+            <div className="border border-border bg-graphite overflow-hidden flex flex-col">
+              <div className="aspect-[16/9] w-full bg-slate relative">
+                <img src={asset("/media/card-3.png")} alt="İş Birliği Üreticiye yönelik" className="h-full w-full object-cover" />
+              </div>
+              <div className="p-8 flex-1 flex flex-col justify-between">
+                <div>
+                  <p className="text-xs tracking-[0.2em] text-silver uppercase">03 / İş Birliği</p>
+                  <h3 className="font-display mt-3 text-2xl text-ice">Üreticiye yönelik</h3>
+                  <p className="mt-4 text-sm leading-relaxed text-soft">
+                    Tezgâh üreticileri ve uygulamacılar için malzeme ve proje ihtiyaçlarına göre görüşme olanağı.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
 
