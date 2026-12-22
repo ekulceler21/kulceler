@@ -354,7 +354,7 @@ export const products: Product[] = models.map((model, index) => {
     price: 0,
     sku: model.code,
     variants: [
-      { id: `${model.slug}-mutfak`, label: "Mutfak eviyesi", sku: model.code, price: 0, inventory: "inquiry_only", attributes: { "İç ölçüler": "48 × 40 cm", "Dış ölçüler": "51,5 × 43,5 cm", "İç derinlik": "15 cm", "Dış derinlik": "17 cm" } },
+      { id: `${model.slug}-mutfak`, label: "Mutfak eviyesi", sku: model.code, price: 0, inventory: "inquiry_only", attributes: { "İç ölçüler": "48 × 40 cm", "Dış ölçüler": "51,5 × 43,5 cm", "İç derinlik": "16 cm", "Dış derinlik": "17 cm" } },
       { id: `${model.slug}-banyo`, label: "Banyo lavabosu", sku: model.code, price: 0, inventory: "inquiry_only", attributes: { "İç ölçüler": "55 × 36 cm", "Dış ölçüler": "59 × 40 cm", "İç derinlik": "10,5 cm", "Dış derinlik": "12 cm" } },
     ],
     inventory: "inquiry_only",

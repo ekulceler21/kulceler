@@ -4,7 +4,7 @@ import { Info } from "@/pages/Info";
 const updated = "Son güncelleme: 22 Aralık 2026";
 
 const questions = [
-  { question: "Mutfak eviyesinin ölçüleri nedir?", answer: "İç ölçüler 48 × 40 cm, dış ölçüler 51,5 × 43,5 cm; iç derinlik 15 cm, dış derinlik 17 cm'dir." },
+  { question: "Mutfak eviyesinin ölçüleri nedir?", answer: "İç ölçüler 48 × 40 cm, dış ölçüler 51,5 × 43,5 cm; iç derinlik 16 cm, dış derinlik 17 cm'dir." },
   { question: "Banyo lavabosunun ölçüleri nedir?", answer: "İç ölçüler 55 × 36 cm, dış ölçüler 59 × 40 cm; iç derinlik 10,5 cm, dış derinlik 12 cm'dir." },
   { question: "Modeller hem mutfak hem banyo için var mı?", answer: "Evet. Koleksiyondaki 12 modelin her biri mutfak eviyesi ve banyo lavabosu olarak sunulur." },
   { question: "Fiyat ve stok bilgisine nasıl ulaşırım?", answer: "İlgilendiğiniz modelin adını ve renk kodunu belirterek WhatsApp veya e-posta üzerinden teklif isteyin." },

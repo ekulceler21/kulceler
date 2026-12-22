@@ -31,7 +31,6 @@ export function Footer() {
             <li><Link className="hover:text-ice" to="/koleksiyon">Koleksiyon</Link></li>
             <li><Link className="hover:text-ice" to="/iletisim">İletişim</Link></li>
             <li><a className="hover:text-ice" href="/#hakkimizda">Hakkımızda / Üretim</a></li>
-            <li><a className="hover:text-ice" href="/#kuvars-eviye">Kuvars eviye nedir?</a></li>
             <li><a className="hover:text-ice" href="/#is-birligi">Üreticiler için iş birliği</a></li>
             <li><Link className="hover:text-ice" to="/sss">SSS</Link></li>
           </ul>

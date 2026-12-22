@@ -32,9 +32,9 @@ export function Home() {
             <div className="max-w-3xl">
               <h2 className="text-xs tracking-[0.3em] text-silver uppercase">Hakkımızda / Üretim</h2>
               <h3 className="font-display mt-4 text-4xl text-ice md:text-6xl">
-                İçte taş.
+                İçte kuvars.
                 <br />
-                Dışta farklı bir yapı.
+                Dışta reçineyle güçlendirilmiş yapı.
               </h3>
               <p className="mt-6 text-[18px] leading-relaxed text-soft">
                 {STORE.demoNotice}
@@ -58,11 +58,7 @@ export function Home() {
             </div>
           </div>
 
-          <div className="mt-12 grid gap-8 md:grid-cols-2">
-            <section id="kuvars-eviye" className="scroll-mt-24 border border-border bg-graphite p-8">
-              <h3 className="font-display text-2xl text-ice">Kuvars eviye nedir?</h3>
-              <p className="mt-4 text-base leading-relaxed text-soft">Kuvars eviye, görünen iç yüzeyinde kuvars malzemesi kullanılan bir eviye türüdür. Renk ve damar görünümü seçilen kuvars yüzeye göre değişir. Külçeler Marble'ın modelleri hem mutfak eviyesi hem banyo lavabosu olarak sunulur. Bir model seçerken yüzey renginin yanında ürünün iç ve dış ölçülerini de kontrol edin; uygulama uygunluğu için proje ölçülerinizi bizimle paylaşın.</p>
-            </section>
+          <div className="mt-12">
             <section id="is-birligi" className="scroll-mt-24 border border-border bg-graphite p-8">
               <h3 className="font-display text-2xl text-ice">Üreticiler için iş birliği</h3>
               <p className="mt-4 text-base leading-relaxed text-soft">Tezgâh üreticileri ve uygulamacılar, projelerine uygun mutfak eviyesi veya banyo lavabosunu seçmek için model adını, renk kodunu ve ölçü ihtiyaçlarını iletebilir. İç ve dış ölçüleri proje çizimiyle birlikte değerlendirerek montaj uyumunu ve teklif koşullarını görüşebiliriz. İlgilendiğiniz modeli <Link className="text-ice underline underline-offset-4" to="/koleksiyon">koleksiyondan</Link> seçip <Link className="text-ice underline underline-offset-4" to="/iletisim">bizimle iletişime geçin</Link>.</p>
