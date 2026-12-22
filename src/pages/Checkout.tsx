@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useMemo, useState, type ReactNode } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 import { useCart } from "@/context/CartContext";
 import { getProductById } from "@/data/products";
 import { formatMoney } from "@/lib/currency";
@@ -55,7 +55,7 @@ export function Checkout() {
     })
     .filter((r): r is NonNullable<typeof r> => Boolean(r));
 
-  const blocked = rows.some((r) => r.variant.inventory === "unavailable");
+  const blocked = rows.some((r) => r.variant.inventory === "unavailable" || r.variant.inventory === "inquiry_only");
   const shipping = SHIPPING_METHODS.find((s) => s.id === form.shipping) ?? SHIPPING_METHODS[0];
   const total = subtotal + shipping.price;
 

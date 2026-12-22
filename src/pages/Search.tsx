@@ -1,5 +1,5 @@
 import { FormEvent, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 import { ProductGrid } from "@/components/product/ProductCard";
 import { publishedProducts } from "@/data/products";
 import { searchProducts } from "@/lib/search";

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { useFavorites } from "@/context/FavoritesContext";
 import { getProductById } from "@/data/products";
 import { ProductGrid } from "@/components/product/ProductCard";

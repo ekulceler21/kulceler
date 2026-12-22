@@ -1,4 +1,4 @@
-export type InventoryStatus = "in_stock" | "made_to_order" | "unavailable";
+export type InventoryStatus = "in_stock" | "made_to_order" | "unavailable" | "inquiry_only";
 
 export type ProductVariant = {
   id: string;
@@ -26,6 +26,7 @@ export type Product = {
   description: string;
   category: string;
   images: string[];
+  imageAlt?: string;
   price: number;
   compareAtPrice?: number;
   sku: string;
@@ -36,6 +37,7 @@ export type Product = {
   published: boolean;
   featured?: boolean;
   isDemo: boolean;
+  seoReady?: boolean;
   relatedIds?: string[];
 };
 

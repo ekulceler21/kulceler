@@ -1,6 +1,7 @@
 import {
   createContext,
   useCallback,
+  useEffect,
   useContext,
   useMemo,
   useState,
@@ -27,7 +28,11 @@ type FavoritesContextValue = {
 const FavoritesContext = createContext<FavoritesContextValue | null>(null);
 
 export function FavoritesProvider({ children }: { children: ReactNode }) {
-  const [ids, setIds] = useState<string[]>(load);
+  const [ids, setIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    setIds(load());
+  }, []);
 
   const toggle = useCallback((id: string) => {
     setIds((prev) => {

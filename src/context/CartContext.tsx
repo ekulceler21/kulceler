@@ -1,6 +1,7 @@
 import {
   createContext,
   useCallback,
+  useEffect,
   useContext,
   useMemo,
   useState,
@@ -36,8 +37,12 @@ type CartContextValue = {
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>(load);
+  const [items, setItems] = useState<CartItem[]>([]);
   const [notice, setNotice] = useState<Notice>(null);
+
+  useEffect(() => {
+    setItems(load());
+  }, []);
 
   const persist = (next: CartItem[]) => {
     setItems(next);
@@ -52,7 +57,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const add = useCallback((productId: string, variantId: string, quantity = 1) => {
     const product = getProductById(productId);
     const variant = product?.variants.find((v) => v.id === variantId);
-    if (!product || !variant || variant.inventory === "unavailable") {
+    if (!product || !variant || variant.inventory === "unavailable" || variant.inventory === "inquiry_only") {
       flash({ kind: "error", message: "Bu seçenek şu an satın alınamıyor." });
       return false;
     }

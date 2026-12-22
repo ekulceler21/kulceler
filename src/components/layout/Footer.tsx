@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { STORE } from "@/data/site";
 import { asset } from "@/lib/asset";
 
@@ -16,6 +16,7 @@ export function Footer() {
               height={40}
             />
           </Link>
+          <p className="mt-4 max-w-md text-[15px] text-soft">{STORE.brandDescription}</p>
           <p className="mt-5 max-w-md text-[15px] text-soft">{STORE.address}</p>
           <p className="mt-2 text-[15px]">
             <a className="text-ice underline-offset-4 hover:underline" href={`tel:${STORE.phoneTel}`}>
@@ -29,6 +30,10 @@ export function Footer() {
             <li><Link className="hover:text-ice" to="/">Ana Sayfa</Link></li>
             <li><Link className="hover:text-ice" to="/koleksiyon">Koleksiyon</Link></li>
             <li><Link className="hover:text-ice" to="/iletisim">İletişim</Link></li>
+            <li><a className="hover:text-ice" href="/#hakkimizda">Hakkımızda / Üretim</a></li>
+            <li><a className="hover:text-ice" href="/#kuvars-eviye">Kuvars eviye nedir?</a></li>
+            <li><a className="hover:text-ice" href="/#is-birligi">Üreticiler için iş birliği</a></li>
+            <li><Link className="hover:text-ice" to="/sss">SSS</Link></li>
           </ul>
         </div>
         <div>

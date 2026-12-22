@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import { getProductById, getProductBySlug } from "@/data/products";
 import { productInquiryMessage, whatsappUrl } from "@/lib/whatsapp";
 import { ProductGrid } from "@/components/product/ProductCard";
@@ -9,6 +9,7 @@ const statusLabel = {
   in_stock: "Stokta",
   made_to_order: "Sipariş üzerine üretim",
   unavailable: "Bu seçenek yok",
+  inquiry_only: "Fiyat ve stok bilgisi için teklif alın",
 };
 
 export function ProductDetail() {
@@ -53,7 +54,7 @@ export function ProductDetail() {
           <div className="relative aspect-[4/5] overflow-hidden bg-graphite">
             <img
               src={product.images[idx]}
-              alt={`${product.name} görsel ${idx + 1}`}
+              alt={idx === 0 && product.imageAlt ? product.imageAlt : !product.isDemo && idx === 1 ? `${product.name} ${product.sku} kuvars yüzey deseni örneği` : `${product.name} görsel ${idx + 1}`}
               className="product-img h-full w-full lg:cursor-zoom-in lg:hover:scale-110"
             />
           </div>
@@ -77,16 +78,28 @@ export function ProductDetail() {
           <div className="mt-2 flex items-start justify-between gap-4">
             <h1 className="font-display text-4xl md:text-5xl">{product.name}</h1>
           </div>
-          <p className="mt-2 text-sm text-muted">SKU {variant.sku}</p>
+          <p className="mt-2 text-sm text-muted">Renk kodu: {variant.sku}</p>
           {product.isDemo && <p className="mt-4 text-sm text-silver">{STORE.demoNotice}</p>}
           <p className="mt-6 text-[16px] text-soft">{product.description}</p>
+          {!product.isDemo && product.images.length > 1 && (
+            <p className="mt-3 text-sm text-muted">İlk görsel mutfak eviye görünümünü, ikinci görsel kuvars yüzey desenini gösterir.</p>
+          )}
+
+          <div className="mt-6 flex flex-wrap gap-2" aria-label="Ürün tipi">
+            {product.variants.map((option) => (
+              <button key={option.id} type="button" onClick={() => setVariantId(option.id)}
+                className={`border px-4 py-2 text-sm ${option.id === variant.id ? "border-ice text-ice" : "border-border text-soft"}`}>
+                {option.label}
+              </button>
+            ))}
+          </div>
 
           <p className="mt-4 text-sm text-silver">{statusLabel[variant.inventory]}</p>
 
           <div className="mt-8 flex flex-col gap-3">
             <a
               className="inline-flex h-12 w-full items-center justify-center bg-ice text-sm tracking-[0.14em] text-obsidian uppercase"
-              href={whatsappUrl(productInquiryMessage(product.name, variant.sku))}
+              href={whatsappUrl(productInquiryMessage(`${product.name} ${variant.label}`, variant.sku))}
               target="_blank"
               rel="noreferrer"
             >
@@ -110,6 +123,21 @@ export function ProductDetail() {
                 </div>
               ))}
           </dl>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {product.variants.map((option) => (
+              <section key={option.id} className="border border-border p-5">
+                <h2 className="font-display text-xl text-ice">{option.label} ölçüleri</h2>
+                <dl className="mt-4 grid gap-3 text-sm">
+                  {Object.entries(option.attributes).map(([key, value]) => (
+                    <div key={key} className="flex justify-between gap-4">
+                      <dt className="text-muted">{key}</dt>
+                      <dd className="text-right text-ice">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ))}
+          </div>
         </div>
       </div>
 

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { ScrollHero } from "@/components/home/ScrollHero";
 import { ProductGrid } from "@/components/product/ProductCard";
 import { publishedProducts } from "@/data/products";
@@ -26,16 +26,16 @@ export function Home() {
         <ProductGrid products={featured} />
       </section>
 
-      <section id="yapi" className="border-t border-border bg-space py-28 md:py-32">
+      <section id="hakkimizda" className="scroll-mt-20 border-t border-border bg-space py-28 md:py-32">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-10">
             <div className="max-w-3xl">
-              <p className="text-xs tracking-[0.3em] text-silver uppercase">Malzeme ve Yaklaşım</p>
-              <h2 className="font-display mt-4 text-4xl text-ice md:text-6xl">
+              <h2 className="text-xs tracking-[0.3em] text-silver uppercase">Hakkımızda / Üretim</h2>
+              <h3 className="font-display mt-4 text-4xl text-ice md:text-6xl">
                 İçte taş.
                 <br />
                 Dışta farklı bir yapı.
-              </h2>
+              </h3>
               <p className="mt-6 text-[18px] leading-relaxed text-soft">
                 {STORE.demoNotice}
               </p>
@@ -56,6 +56,17 @@ export function Home() {
                 <img src={asset("/media/calisco_logo_ing.png")} alt="Calisco" className="h-6 w-auto object-contain brightness-0 invert opacity-80" />
               </div>
             </div>
+          </div>
+
+          <div className="mt-12 grid gap-8 md:grid-cols-2">
+            <section id="kuvars-eviye" className="scroll-mt-24 border border-border bg-graphite p-8">
+              <h3 className="font-display text-2xl text-ice">Kuvars eviye nedir?</h3>
+              <p className="mt-4 text-base leading-relaxed text-soft">Kuvars eviye, görünen iç yüzeyinde kuvars malzemesi kullanılan bir eviye türüdür. Renk ve damar görünümü seçilen kuvars yüzeye göre değişir. Külçeler Marble'ın modelleri hem mutfak eviyesi hem banyo lavabosu olarak sunulur. Bir model seçerken yüzey renginin yanında ürünün iç ve dış ölçülerini de kontrol edin; uygulama uygunluğu için proje ölçülerinizi bizimle paylaşın.</p>
+            </section>
+            <section id="is-birligi" className="scroll-mt-24 border border-border bg-graphite p-8">
+              <h3 className="font-display text-2xl text-ice">Üreticiler için iş birliği</h3>
+              <p className="mt-4 text-base leading-relaxed text-soft">Tezgâh üreticileri ve uygulamacılar, projelerine uygun mutfak eviyesi veya banyo lavabosunu seçmek için model adını, renk kodunu ve ölçü ihtiyaçlarını iletebilir. İç ve dış ölçüleri proje çizimiyle birlikte değerlendirerek montaj uyumunu ve teklif koşullarını görüşebiliriz. İlgilendiğiniz modeli <Link className="text-ice underline underline-offset-4" to="/koleksiyon">koleksiyondan</Link> seçip <Link className="text-ice underline underline-offset-4" to="/iletisim">bizimle iletişime geçin</Link>.</p>
+            </section>
           </div>
 
           <div className="mt-16 grid gap-8 md:grid-cols-3">

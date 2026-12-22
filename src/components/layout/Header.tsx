@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { NAV_LINKS } from "@/data/site";
@@ -96,17 +96,20 @@ export function Header() {
 
         <nav className="ml-8 hidden items-center gap-7 md:flex" aria-label="Ana menü">
           {NAV_LINKS.map((l) => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              className={({ isActive }) =>
-                `text-[13px] tracking-[0.16em] uppercase transition ${
-                  isActive ? "text-ice" : "text-soft hover:text-ice"
-                }`
-              }
-            >
-              {l.label}
-            </NavLink>
+            <div key={l.to}>
+              {l.to === "/#hakkimizda" ? (
+                <a href={l.to} className="text-[13px] tracking-[0.16em] text-soft uppercase transition hover:text-ice">
+                  {l.label}
+                </a>
+              ) : (
+                <NavLink
+                  to={l.to}
+                  className={({ isActive }) => `text-[13px] tracking-[0.16em] uppercase transition ${isActive ? "text-ice" : "text-soft hover:text-ice"}`}
+                >
+                  {l.label}
+                </NavLink>
+              )}
+            </div>
           ))}
         </nav>
 
@@ -163,9 +166,17 @@ export function Header() {
         <div id="mobile-menu" className="border-t border-border bg-obsidian md:hidden">
           <nav className="flex flex-col px-4 py-4" aria-label="Mobil menü">
             {NAV_LINKS.map((l) => (
-              <NavLink key={l.to} to={l.to} className="border-b border-border py-4 text-sm tracking-[0.18em] uppercase">
-                {l.label}
-              </NavLink>
+              <div key={l.to} className="border-b border-border">
+                {l.to === "/#hakkimizda" ? (
+                  <a href={l.to} onClick={() => setOpen(false)} className="block py-4 text-sm tracking-[0.18em] uppercase">
+                    {l.label}
+                  </a>
+                ) : (
+                  <NavLink to={l.to} className="block py-4 text-sm tracking-[0.18em] uppercase">
+                    {l.label}
+                  </NavLink>
+                )}
+              </div>
             ))}
           </nav>
         </div>

@@ -160,7 +160,7 @@ export function ScrollHero() {
           </h1>
            <div className="mt-8 flex flex-wrap gap-3">
              <a
-               href="#yapi"
+               href="#hakkimizda"
                className="group/btn relative inline-flex h-12 overflow-hidden items-center bg-ice px-7 text-sm tracking-[0.16em] text-obsidian uppercase transition-all duration-300 hover:scale-[1.02] hover:bg-white active:scale-95 shadow-lg"
              >
                <span className="relative z-10 flex items-center gap-2 font-medium">

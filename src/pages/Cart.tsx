@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { useCart } from "@/context/CartContext";
 import { getProductById } from "@/data/products";
 import { formatMoney } from "@/lib/currency";
@@ -18,7 +18,7 @@ export function Cart() {
     return (
       <div className="mx-auto max-w-3xl px-4 pt-32 pb-20 text-center">
         <h1 className="font-display text-4xl">Sepet boş</h1>
-        <p className="mt-4 text-soft">Koleksiyondan levha ekleyin.</p>
+        <p className="mt-4 text-soft">Ürün sayfalarından teklif almak için WhatsApp veya e-posta ile iletişime geçin.</p>
         <Link to="/koleksiyon" className="mt-8 inline-flex h-12 items-center bg-ice px-6 text-obsidian">
           Alışverişe devam
         </Link>

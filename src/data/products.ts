@@ -36,7 +36,7 @@ export const CATEGORIES = [
   "Mozaik",
 ] as const;
 
-export const products: Product[] = [
+const demoProducts: Product[] = [
   {
     id: "p-nero",
     slug: "nero-obsidian",
@@ -320,9 +320,52 @@ export const products: Product[] = [
   },
 ];
 
-for (const product of products) {
+for (const product of demoProducts) {
   product.images = product.images.map(asset);
 }
+
+type ModelDefinition = { brand: string; model: string; code: string; slug: string; image: string; look: string };
+
+const models: ModelDefinition[] = [
+  { brand: "Belenco", model: "Boletus", code: "3333", slug: "belenco-3333-boletus", image: "belenco-3333-boletus.jpg", look: "sıcak bej zemin ve ince koyu dokular" },
+  { brand: "Calisco", model: "Alaska", code: "4403", slug: "calisco-4403-alaska", image: "calisco-4403-alaska.jpg", look: "açık gri-beyaz zemin ve ince benekli doku" },
+  { brand: "Calisco", model: "Cordelia", code: "2001", slug: "calisco-2001-cordelia", image: "calisco-2001-cordelia.jpg", look: "kırık beyaz zemin ve çok hafif gri damarlar" },
+  { brand: "Çimstone", model: "Kaffa", code: "273", slug: "cimstone-273-kaffa", image: "cimstone-273-kaffa.jpg", look: "açık gri zemin ve sıcak kahverengi damarlar" },
+  { brand: "Çimstone", model: "Iglo", code: "335", slug: "cimstone-335-iglo", image: "cimstone-335-iglo.jpg", look: "açık beyaz ve sakin, az desenli yüzey" },
+  { brand: "Çimstone", model: "Tundra", code: "870", slug: "cimstone-870-tundra", image: "cimstone-870-tundra.jpg", look: "gri zemin ve açık tonlu düzensiz damarlar" },
+  { brand: "Çimstone", model: "Terra", code: "890", slug: "cimstone-890-terra", image: "cimstone-890-terra.jpg", look: "sıcak krem-bej zemin ve yumuşak açık geçişler" },
+  { brand: "Çimstone", model: "Thyra", code: "970", slug: "cimstone-970-thyra", image: "cimstone-970-thyra.jpg", look: "açık zemin ve ince koyu çizgiler" },
+  { brand: "Çimstone", model: "Sineda", code: "990", slug: "cimstone-990-sineda", image: "cimstone-990-sineda.jpg", look: "beyaz zemin ve ince sıcak gri-bej damarlar" },
+  { brand: "Coante", model: "Dreamy", code: "5501", slug: "coante-5501-dreamy", image: "coante-5501-dreamy.jpg", look: "açık zemin ve seyrek, ince çapraz gri damarlar" },
+  { brand: "Coante (Krearte)", model: "Camelvia", code: "30101", slug: "coante-krearte-30101-camelvia", image: "coante-krearte-30101-camelvia.jpg", look: "açık krem zemin ve yatay katmanlı çizgiler" },
+  { brand: "Coante (Krearte)", model: "Sabbialuna", code: "30102", slug: "coante-krearte-30102-sabbialuna", image: "coante-krearte-30102-sabbialuna.jpg", look: "bej-gri zemin ve yatay dokulu geçişler" },
+];
+
+export const products: Product[] = models.map((model, index) => {
+  const name = `${model.brand} ${model.model}`;
+  return {
+    id: `p-${model.slug}`,
+    slug: model.slug,
+    name,
+    description: `${name} (${model.code}) kuvars deseninde mutfak eviyesi veya banyo lavabosu. İlk görselde eviye, ikinci görselde ${model.look} içeren kuvars yüzey örneği görülür.`,
+    category: "Kuvars eviye",
+    images: [asset(`/products/${model.slug}-eviye.jpg`), asset(`/products/${model.image}`)],
+    imageAlt: `${name} ${model.code} kuvars eviye görseli`,
+    price: 0,
+    sku: model.code,
+    variants: [
+      { id: `${model.slug}-mutfak`, label: "Mutfak eviyesi", sku: model.code, price: 0, inventory: "inquiry_only", attributes: { "İç ölçüler": "48 × 40 cm", "Dış ölçüler": "51,5 × 43,5 cm", "İç derinlik": "15 cm", "Dış derinlik": "17 cm" } },
+      { id: `${model.slug}-banyo`, label: "Banyo lavabosu", sku: model.code, price: 0, inventory: "inquiry_only", attributes: { "İç ölçüler": "55 × 36 cm", "Dış ölçüler": "59 × 40 cm", "İç derinlik": "10,5 cm", "Dış derinlik": "12 cm" } },
+    ],
+    inventory: "inquiry_only",
+    attributes: { Marka: model.brand, Model: model.model, "Renk kodu": model.code },
+    published: true,
+    featured: index < 4,
+    isDemo: false,
+    seoReady: false,
+    relatedIds: [1, 2, 3].map((offset) => `p-${models[(index + offset) % models.length].slug}`),
+  };
+});
 
 export const publishedProducts = products.filter((p) => p.published);
 

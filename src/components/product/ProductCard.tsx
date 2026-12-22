@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import type { Product } from "@/types/product";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -7,7 +7,7 @@ export function ProductCard({ product }: { product: Product }) {
       <Link to={`/urun/${product.slug}`} className="relative block aspect-[4/5] overflow-hidden">
         <img
           src={product.images[0]}
-          alt={product.name}
+          alt={product.imageAlt ?? product.name}
           className="product-img h-full w-full transition duration-500 group-hover:scale-[1.03]"
           loading="lazy"
         />

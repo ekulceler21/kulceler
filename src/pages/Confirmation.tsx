@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import { formatMoney } from "@/lib/currency";
 import { STORE } from "@/data/site";
 
