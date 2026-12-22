@@ -21,6 +21,7 @@ export function AppRoutes() {
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
+        <Route path="/index.html" element={<Navigate to="/" replace />} />
         <Route path="/koleksiyon" element={<Catalog />} />
         <Route path="/urun/:slug" element={<ProductDetail />} />
         <Route path="/arama" element={<Search />} />
