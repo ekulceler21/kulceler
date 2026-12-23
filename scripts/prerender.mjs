@@ -62,7 +62,7 @@ try {
 
   const productByRoute = new Map(publishedProducts.map((product) => [`/urun/${product.slug}`, product]));
   const pageMetadata = {
-    "/": { title: "Denizli Kuvars Eviye Üreticisi | Külçeler Marble", description: STORE.brandDescription },
+    "/": { title: "Külçeler Marble | Denizli Kuvars Eviye Üreticisi", description: STORE.brandDescription },
     "/koleksiyon": { title: "Kuvars Eviye Koleksiyonu | Külçeler Marble", description: `${STORE.brandDescription} Ürün modellerini inceleyin.` },
     "/iletisim": { title: "İletişim | Külçeler Marble", description: `${STORE.brandDescription} İletişim bilgilerine ulaşın.` },
     "/sss": { title: "Kuvars Eviye Sık Sorulan Sorular | Külçeler Marble", description: "Mutfak eviyesi ve banyo lavabosu ölçüleri, model seçenekleri ve teklif süreci hakkında yanıtlar." },
@@ -76,6 +76,7 @@ try {
     description: STORE.brandDescription,
     telephone: STORE.phoneTel,
     email: STORE.email,
+    logo: `${siteUrl}/Kmarble.png`,
     address: { "@type": "PostalAddress", streetAddress: "Zafer, Yavuz Selim Cd. No:4", postalCode: "20020", addressLocality: "Merkezefendi", addressRegion: "Denizli", addressCountry: "TR" },
     sameAs: [STORE.instagramUrl],
   };
@@ -89,8 +90,20 @@ try {
           image: `${siteUrl}${product.images[0]}`,
           noindex: Boolean(product.isDemo || !product.seoReady) }
       : pageMetadata[route] ?? { title: "Külçeler Marble", description: STORE.brandDescription, noindex: privateRoutes.has(route) };
+    const productStructuredData = product ? {
+      "@type": "Product",
+      "@id": `${siteUrl}${route}#product`,
+      name: product.name,
+      description: product.description,
+      image: product.images.map((imagePath) => `${siteUrl}${imagePath}`),
+      sku: product.sku,
+      brand: { "@type": "Brand", name: product.attributes?.Marka ?? "Külçeler Marble" },
+      category: "Kuvars eviye ve banyo lavabosu",
+      url: canonicalUrl(route),
+    } : null;
     metadata.structuredData = [
       ...(route === "/" || route === "/iletisim" ? [business] : []),
+      ...(productStructuredData ? [productStructuredData] : []),
       ...(breadcrumbNames[route] || product ? [{ "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: `${siteUrl}/` },
         { "@type": "ListItem", position: 2, name: product?.name ?? breadcrumbNames[route], item: canonicalUrl(route) },

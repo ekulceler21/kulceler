@@ -1,6 +1,6 @@
 export const STORE = {
   name: "Külçeler",
-  brandDescription: "Külçeler Marble, Denizli'de kuvars eviye üreten bir firmadır.",
+  brandDescription: "Külçeler Marble, Denizli'de kuvars eviye ve banyo lavabosu üreten bir firmadır.",
   tagline: "Marble",
   currency: "TRY" as const,
   locale: "tr-TR",

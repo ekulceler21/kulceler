@@ -362,7 +362,7 @@ export const products: Product[] = models.map((model, index) => {
     published: true,
     featured: index < 4,
     isDemo: false,
-    seoReady: false,
+    seoReady: true,
     relatedIds: [1, 2, 3].map((offset) => `p-${models[(index + offset) % models.length].slug}`),
   };
 });
