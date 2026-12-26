@@ -343,13 +343,18 @@ const models: ModelDefinition[] = [
 
 export const products: Product[] = models.map((model, index) => {
   const name = `${model.brand} ${model.model}`;
+  const newFirstImage = !["camelvia", "sabbialuna"].includes(model.model.toLowerCase());
   return {
     id: `p-${model.slug}`,
     slug: model.slug,
     name,
-    description: `${name} (${model.code}) kuvars deseninde mutfak eviyesi veya banyo lavabosu. İlk görselde eviye, ikinci görselde ${model.look} içeren kuvars yüzey örneği görülür.`,
+    description: `${name} (${model.code}) kuvars deseninde mutfak eviyesi veya banyo lavabosu. ${model.look} içeren kuvars yüzey seçeneği.`,
     category: "Kuvars eviye",
-    images: [asset(`/products/${model.slug}-eviye.jpg`), asset(`/products/${model.image}`)],
+    images: [
+      ...(newFirstImage ? [asset(`/products/${model.slug}-tezgah.png`)] : []),
+      asset(`/products/${model.slug}-eviye.jpg`),
+      asset(`/products/${model.image}`),
+    ],
     imageAlt: `${name} ${model.code} kuvars eviye görseli`,
     price: 0,
     sku: model.code,

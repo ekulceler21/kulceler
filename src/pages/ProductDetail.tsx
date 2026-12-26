@@ -54,7 +54,7 @@ export function ProductDetail() {
           <div className="relative aspect-[4/5] overflow-hidden bg-graphite">
             <img
               src={product.images[idx]}
-              alt={idx === 0 && product.imageAlt ? product.imageAlt : !product.isDemo && idx === 1 ? `${product.name} ${product.sku} kuvars yüzey deseni örneği` : `${product.name} görsel ${idx + 1}`}
+              alt={idx === 0 && product.imageAlt ? product.imageAlt : !product.isDemo && idx === product.images.length - 1 ? `${product.name} ${product.sku} kuvars yüzey deseni örneği` : `${product.name} görsel ${idx + 1}`}
               className="product-img h-full w-full lg:cursor-zoom-in lg:hover:scale-110"
             />
           </div>
@@ -82,7 +82,7 @@ export function ProductDetail() {
           {product.isDemo && <p className="mt-4 text-sm text-silver">{STORE.demoNotice}</p>}
           <p className="mt-6 text-[16px] text-soft">{product.description}</p>
           {!product.isDemo && product.images.length > 1 && (
-            <p className="mt-3 text-sm text-muted">İlk görsel mutfak eviye görünümünü, ikinci görsel kuvars yüzey desenini gösterir.</p>
+            <p className="mt-3 text-sm text-muted">Standart ölçüler dışında, farklı ölçülerde quartz eviye üretimimiz vardır.</p>
           )}
 
           <div className="mt-6 flex flex-wrap gap-2" aria-label="Ürün tipi">
